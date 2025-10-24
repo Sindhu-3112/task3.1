@@ -11,7 +11,7 @@ const TableComponent = () => {
   const [viewFullData, setViewFullData] = useState([]);
  const [selectedFullData, setSelectedFullData] = useState(null);
  const [filteredData, setFilteredData] = useState([]);
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
   const [currentPage, setCurrentPage] = useState(1);
   const [pageSize, setPageSize] = useState(10);
   const [selectedRowKeys, setSelectedRowKeys] = useState([]);
@@ -34,7 +34,7 @@ const TableComponent = () => {
 
 
   const fetchData = async () => {
-    setLoading(true);
+    // setLoading(true);
     try {
       const res = await fetch("https://dummyjson.com/users");
       const dataJson = await res.json();
@@ -53,8 +53,10 @@ const TableComponent = () => {
       setViewFullData(dataJson.users); 
     } catch (error) {
       console.error("Error fetching data", error);
+    }finally {
+       setLoading(false);
     }
-    setLoading(false);
+   
   };
 
   useEffect(() => {
@@ -102,9 +104,7 @@ const TableComponent = () => {
 };
 
 
-  const handleEdit = (record) => {
-   
-  };
+
 
   const handleDelete = (key) => {
     const updatedData = data.filter((item) => item.key !== key);
@@ -194,7 +194,7 @@ const TableComponent = () => {
   };
 
   const exportToCSV = () => {
-    const selectedData = filteredData.filter((item) => selectedRowKeys.includes(item.key));
+    const selectedData = data.filter((item) => selectedRowKeys.includes(item.key));
     if (selectedData.length === 0) return;
 
     const header = Object.keys(selectedData[0]).filter((key) => key !== "key");
